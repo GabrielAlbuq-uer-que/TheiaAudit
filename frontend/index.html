@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Theia Audit — Auditoria &amp; Postura Multi-Vendor de Firewalls</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/main.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+    <!-- ==================== LEFT SIDEBAR (Mazer + BankMega) ==================== -->
+    <aside id="appSidebar" class="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-brand-bar">
+        <div id="brandHomeBtn" class="brand" title="Ir para Visão Geral">
+          <div class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L20 6v6c0 5.2-3.4 9.2-8 10-4.6-.8-8-4.8-8-10V6l8-4z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div class="brand-wordmark">
+            <div class="brand-name">Theia Audit</div>
+            <div class="brand-sub">Firewall Security</div>
+          </div>
+        </div>
+        <button id="btnToggleRail" class="rail-toggle-btn" type="button" title="Recolher / expandir menu">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="btnCloseMobileSidebar" class="mobile-close-btn" type="button" aria-label="Fechar menu" title="Fechar menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav id="mainNav" class="sidebar-scroll">
+        <div class="nav-section">
+          <div class="nav-section-lbl">Principal</div>
+          <button class="nav-item active" data-view="home" type="button" title="Visão Geral">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              <span class="nav-text">Visão Geral</span>
+            </span>
+          </button>
+          <button class="nav-item" data-view="clients" type="button" title="Clientes &amp; Histórico">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="8" width="7" height="13" rx="1"/><line x1="6.5" y1="7" x2="6.5" y2="7.01"/><line x1="6.5" y1="11" x2="6.5" y2="11.01"/><line x1="17.5" y1="12" x2="17.5" y2="12.01"/></svg>
+              <span class="nav-text">Clientes &amp; Histórico</span>
+            </span>
+            <span id="navBadgeClients" class="nav-badge">0</span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-lbl">Auditoria</div>
+          <button class="nav-item" data-view="panorama" type="button" title="Panorama Executivo">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              <span class="nav-text">Panorama Executivo</span>
+            </span>
+          </button>
+          <button class="nav-item" data-view="rules" type="button" title="Regras Top-Down">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span class="nav-text">Regras Top-Down</span>
+            </span>
+            <span id="navBadgeRules" class="nav-badge">0</span>
+          </button>
+          <button class="nav-item" data-view="criteria" type="button" title="Critérios CIS">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span class="nav-text">Critérios CIS</span>
+            </span>
+          </button>
+          <button class="nav-item" data-view="findings" type="button" title="Melhorias">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span class="nav-text">Melhorias</span>
+            </span>
+            <span id="navBadgeFindings" class="nav-badge warn">0</span>
+          </button>
+          <button class="nav-item" data-view="topology" type="button" title="Topologia &amp; VLANs">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="12" y1="8" x2="12" y2="12"/><path d="M12 12L5 16M12 12l7 4"/></svg>
+              <span class="nav-text">Topologia &amp; VLANs</span>
+            </span>
+          </button>
+          <button class="nav-item" data-view="firmware" type="button" title="Firmware &amp; CVEs">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+              <span class="nav-text">Firmware &amp; CVEs</span>
+            </span>
+            <span id="navBadgeCves" class="nav-badge danger">0</span>
+          </button>
+          <button class="nav-item" data-view="inventory" type="button" title="Inventário">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span class="nav-text">Inventário</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-section-lbl">Entregáveis &amp; Base</div>
+          <button class="nav-item" data-view="report_studio" type="button" title="Estúdio Relatórios">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span class="nav-text">Estúdio Relatórios</span>
+            </span>
+          </button>
+          <button class="nav-item" data-view="cve_sync" type="button" title="Base Local CVEs">
+            <span class="nav-item-main">
+              <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span class="nav-text">Base Local CVEs</span>
+            </span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Preferences (BankMega-style Theme Toggle Switch) -->
+      <div class="sidebar-prefs">
+        <div class="nav-section-lbl" style="padding:0 10px;">Preferências</div>
+        <button id="btnThemeToggle" class="pref-row" type="button" title="Alternar tema Claro / Escuro">
+          <span class="pref-left">
+            <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span id="themeLabel" class="pref-label">Tema Escuro</span>
+          </span>
+          <span class="theme-switch" aria-hidden="true"></span>
+        </button>
+
+        <div class="sidebar-status-line">
+          <span class="status-dot-wrap">
+            <span id="healthDot" class="health-dot-live"></span>
+            <span class="sidebar-footer-text">SQLite Local</span>
+          </span>
+          <span class="sidebar-footer-text">v3.1</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN COLUMN ==================== -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnMobileMenu" class="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="appSidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-context">
+            <h1 id="topbarTitle">Theia Audit</h1>
+            <div id="topbarMeta" class="topbar-meta">Selecione uma auditoria ou inicie uma nova coleta</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="exportDropdown" class="dropdown hidden">
+            <button id="btnExportMenu" class="btn btn-secondary btn-sm" type="button" title="Exportar relatórios">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="topbar-btn-label">Exportar</span>
+            </button>
+            <div id="exportMenuList" class="dropdown-menu">
+              <div class="dd-head">Relatórios Completos</div>
+              <button class="dd-item" data-export="pdf" type="button">Relatório Técnico (.pdf)</button>
+              <button class="dd-item" data-export="docx" type="button">Relatório Word (.docx)</button>
+              <button class="dd-item" data-export="xlsx" type="button">Planilha Excel (.xlsx)</button>
+              <button class="dd-item" data-export="pptx" type="button">Apresentação Slides (.pptx)</button>
+              <div class="dd-divider"></div>
+              <div class="dd-head">Panorama &amp; Topologia</div>
+              <button class="dd-item" data-export="panorama_pdf" type="button">Panorama Executivo (.pdf)</button>
+              <button class="dd-item" data-export="panorama_html" type="button">Panorama Executivo (.html)</button>
+              <button class="dd-item" data-export="topology_png" type="button">Topologia (.png)</button>
+            </div>
+          </div>
+
+          <button id="btnOpenCollectDrawer" class="btn btn-primary btn-sm" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Nova Coleta</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="kpiBarRoot"></div>
+        <div id="appView"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER COLLECT DRAWER ==================== -->
+  <div id="collectDrawerBackdrop" class="drawer-backdrop hidden">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3>Nova Coleta de Firewall</h3>
+          <div class="panel-sub" style="margin-top:2px;">Análise local com mascaramento automático de credenciais</div>
+        </div>
+        <button id="btnCloseCollectDrawer" class="btn btn-ghost btn-xs" type="button">Fechar</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="field-group">
+          <label class="field-label">Cliente / Unidade</label>
+          <select id="sidebarClientSelect" class="select"></select>
+          <input id="sidebarClientNameInput" class="input hidden" style="margin-top:6px;" type="text" placeholder="Nome do novo cliente..." value="Matriz" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Fabricante / Vendor</label>
+          <select id="sidebarVendorSelect" class="select">
+            <option value="auto" selected>Detecção Automática (Multi-Vendor)</option>
+            <option value="fortigate">Fortinet FortiGate (FortiOS)</option>
+            <option value="pfsense">pfSense (Netgate XML)</option>
+            <option value="opnsense">OPNsense (Deciso XML)</option>
+            <option value="paloalto">Palo Alto Networks (PAN-OS)</option>
+            <option value="cisco_asa">Cisco ASA / FTD</option>
+            <option value="mikrotik">MikroTik RouterOS (.rsc)</option>
+            <option value="sophos">Sophos Firewall / XG (SFOS)</option>
+            <option value="sonicwall">SonicWall (SonicOS)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Origem da Configuração</label>
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" data-mode="conf" type="button">Arquivo</button>
+            <button class="mode-tab" data-mode="cli" type="button">CLI / XML</button>
+            <button class="mode-tab" data-mode="api" type="button">API FortiOS</button>
+          </div>
+        </div>
+
+        <div id="mode-conf" class="mode-panel active">
+          <label id="dropzone" class="dropzone" for="confFileInput">
+            <span class="dz-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </span>
+            <span class="dz-title">Arraste o backup ou clique para escolher</span>
+            <span class="dz-sub">Suporta .conf, .xml, .cfg, .rsc, .exp, .txt e .log</span>
+            <input id="confFileInput" type="file" accept=".conf,.xml,.cfg,.rsc,.txt,.log,.exp" hidden />
+          </label>
+        </div>
+
+        <div id="mode-cli" class="mode-panel">
+          <textarea id="cliTextarea" class="textarea mono" rows="8" placeholder="Cole aqui a saída CLI ou o conteúdo XML do firewall..."></textarea>
+          <button id="btnLoadCli" class="btn btn-primary btn-full" type="button">Analisar e Salvar Snapshot</button>
+          <details class="mini-details">
+            <summary>Comandos de coleta (Somente Leitura)</summary>
+            <pre id="cliHintCode" class="mini-code">get system status
+show system interface
+show firewall policy
+show firewall vip
+show system sdwan
+show vpn ipsec phase1-interface
+show vpn ssl settings</pre>
+          </details>
+        </div>
+
+        <div id="mode-api" class="mode-panel">
+          <div class="grid-2-tight">
+            <div class="field-group" style="margin:0;">
+              <label class="field-label">IP / Host FortiGate</label>
+              <input id="apiHost" class="input" type="text" placeholder="192.168.1.1" />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label class="field-label">Porta</label>
+              <input id="apiPort" class="input" type="number" value="443" min="1" max="65535" />
+            </div>
+          </div>
+          <div class="field-group" style="margin:0;">
+            <label class="field-label">VDOM</label>
+            <input id="apiVdom" class="input" type="text" value="root" placeholder="root" />
+          </div>
+          <div class="field-group" style="margin:0;">
+            <label class="field-label">REST API Token (Read-Only)</label>
+            <input id="apiToken" class="input" type="password" placeholder="Token Bearer Read-Only" />
+          </div>
+          <label class="check-row">
+            <input id="apiVerifySsl" type="checkbox" />
+            <span>Validar certificado SSL</span>
+          </label>
+          <button id="btnLoadApi" class="btn btn-primary btn-full" type="button">Coletar via REST API</button>
+          <details class="mini-details">
+            <summary>Como gerar um Token Read-Only</summary>
+            <ol class="mini-list">
+              <li><b>System → Admin Profiles</b>: crie perfil somente <i>Read</i>.</li>
+              <li><b>Administrators → REST API Admin</b>: vincule o perfil.</li>
+              <li>Restrinja <b>Trusted Hosts</b> ao seu IP local.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roots globais -->
+  <div id="modalRoot"></div>
+  <div id="drawerRoot"></div>
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <span id="loadingText">Processando...</span>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

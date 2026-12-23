@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Theia Audit — Design Tokens (Refined Violet SaaS: Dark Obsidian & Soft Light)
+   ========================================================================== */
+:root,
+[data-theme="dark"] {
+  --bg-app: #141524;
+  --bg-surface: #1c1e31;
+  --bg-elevated: #23263d;
+  --bg-input: #161829;
+  --bg-hover: rgba(139, 92, 246, 0.09);
+  --bg-active: rgba(124, 58, 237, 0.18);
+
+  --topbar-bg: #181a2c;
+  --topbar-border: #272a42;
+  --topbar-text: #f3f4f8;
+  --topbar-muted: #989cb8;
+  --sidebar-bg: #181a2c;
+
+  --border: #272a42;
+  --border-strong: #353959;
+  --text: #f3f4f8;
+  --text-muted: #989cb8;
+  --text-soft: #6e7394;
+
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-soft: rgba(139, 92, 246, 0.16);
+  --primary-grad: linear-gradient(135deg, #6d5dfc 0%, #9333ea 100%);
+  --accent-grad: linear-gradient(90deg, #7c3aed 0%, #db2777 100%);
+  --primary-contrast: #ffffff;
+  --glow-primary: 0 6px 18px rgba(109, 93, 252, 0.28);
+
+  --navy: #2e2956;
+  --teal: #14b8a6;
+  --cyan: #38bdf8;
+  --indigo: #6d5dfc;
+  --magenta: #d946ef;
+  --green: #10b981;
+  --green-bg: rgba(16, 185, 129, 0.14);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245, 158, 11, 0.15);
+  --red: #f43f5e;
+  --red-bg: rgba(244, 63, 94, 0.16);
+  --blue: #60a5fa;
+  --blue-bg: rgba(96, 165, 250, 0.14);
+  --purple: #a78bfa;
+  --purple-bg: rgba(167, 139, 250, 0.16);
+
+  --shadow-sm: 0 2px 10px rgba(7, 8, 18, 0.24);
+  --shadow: 0 14px 34px rgba(5, 6, 14, 0.45);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 7px;
+}
+
+[data-theme="light"] {
+  --bg-app: #f4f5fb;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8f8fd;
+  --bg-input: #ffffff;
+  --bg-hover: rgba(109, 93, 252, 0.06);
+  --bg-active: #5b4ce8;
+
+  --topbar-bg: #ffffff;
+  --topbar-border: #e8eaf5;
+  --topbar-text: #1e1b4b;
+  --topbar-muted: #64698a;
+  --sidebar-bg: #ffffff;
+
+  --border: #e8eaf5;
+  --border-strong: #d5d8ec;
+  --text: #1e1b4b;
+  --text-muted: #64698a;
+  --text-soft: #8c91b0;
+
+  --primary: #5b4ce8;
+  --primary-hover: #4c3dd4;
+  --primary-soft: rgba(91, 76, 232, 0.10);
+  --primary-grad: linear-gradient(135deg, #5b4ce8 0%, #7c3aed 100%);
+  --accent-grad: linear-gradient(90deg, #5b4ce8 0%, #c026d3 100%);
+  --primary-contrast: #ffffff;
+  --glow-primary: 0 4px 14px rgba(91, 76, 232, 0.24);
+
+  --navy: #312e81;
+  --teal: #0d9488;
+  --cyan: #0284c7;
+  --indigo: #5b4ce8;
+  --magenta: #c026d3;
+  --green: #059669;
+  --green-bg: #dcfce7;
+  --amber: #d97706;
+  --amber-bg: #fef3c7;
+  --red: #e11d48;
+  --red-bg: #ffe4e6;
+  --blue: #2563eb;
+  --blue-bg: #e0f2fe;
+  --purple: #6d28d9;
+  --purple-bg: #ede9fe;
+
+  --shadow-sm: 0 2px 12px rgba(30, 27, 75, 0.04);
+  --shadow: 0 12px 30px rgba(30, 27, 75, 0.09);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 7px;
+}
